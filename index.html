@@ -457,64 +457,26 @@ body {
 
 
 html{scroll-behavior:smooth}
-.r{opacity:0;transition:opacity .8s,transform .8s}
-.r.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.r{opacity:1;transform:none}}
-
-body{background:#0b1020;color:#e8ecff}
-.navbar,.portfolio,.skills,.contact,.education,.about{background:transparent}
-.hero-text h1,.section-title,.logo,.nav-links a,.menu-toggle,.skill-card p,.portfolio-card h3,.education-box h3,.about-text h3,.contact-info h3{color:#7dd3fc}
-p,.hero-text p,.about-text p,.contact-info p,.portfolio-card p,.education-box p{color:#c3cae6}
-.portfolio-card,.skill-card,.education-box{background:#151c33;border:1px solid #26314f}
-.skill-card img{background:#fff;border-radius:14px;padding:8px}
-.skill-card:hover,.portfolio-card:hover{box-shadow:0 0 28px #38bdf888;border-color:#38bdf8}
-.r{transform:scale(.7)}
-.navbar{position:relative;z-index:1}
-canvas{position:fixed;inset:0;z-index:-1}
-.hero-text h2::after{content:"|";animation:blink .8s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.hero-img img{border-radius:50%;animation:glow 3s ease-in-out infinite}
-@keyframes glow{50%{box-shadow:0 0 60px #38bdf8}}
-/* Smooth cursor */
-.cursor-dot, .cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 1000;
-  opacity: 0;
-}
-.cursor-dot { width: 5px; height: 5px; margin: -2.5px; background: #38bdf8; }
-.cursor-ring {
-  width: 20px; height: 20px; margin: -10px;
-  border: 1.5px solid #38bdf8;
-  transition: width 0.2s, height 0.2s, margin 0.2s, background-color 0.2s;
-}
-.cursor-ring.big { width: 30px; height: 30px; margin: -15px; background: rgba(56,189,248,0.15); }
-
-
 </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/all.min.js"></script>
-  <style>
-    .linkedin-link{display:inline-flex;align-items:center;gap:10px;margin-top:8px;color:#7dd3fc;text-decoration:none}
-    .linkedin-link i{font-size:36px}
-    .linkedin-link:hover{text-decoration:underline}
-    .contact-info a{color:#7dd3fc}
-    .form-status{color:#c3cae6;min-height:1.4em;margin:0}
-  </style>
-  <style>
-    .navbar{position:sticky;top:0;z-index:900;background:rgba(10,16,36,.92);backdrop-filter:blur(8px)}
-    section{scroll-margin-top:75px}
-    .to-top{position:fixed;right:20px;bottom:20px;width:44px;height:44px;border:1.5px solid #38bdf8;border-radius:12px;background:#0b1020;color:#7dd3fc;font-size:20px;cursor:pointer;z-index:950;opacity:0;visibility:hidden;transition:.3s}
-    .to-top.show{opacity:1;visibility:visible}
-    .to-top:hover{background:#38bdf8;color:#0b1020;box-shadow:0 0 18px #38bdf8}
-  </style>
-  <style>
-    .navbar .nav-links.show{background:#0b1020}
-    .navbar .nav-links a{color:#e8ecff}
-    .navbar .nav-links a:hover{color:#38bdf8;background:#151c33}
-  </style>
+<style>
+body{background:#f8fafc;color:#1f2937}
+.navbar{position:sticky;top:0;z-index:900;background:#fff;border-bottom:1px solid #e5e7eb}
+section{scroll-margin-top:75px}
+.hero,.portfolio,.skills,.contact,.education,.about{background:transparent}
+.hero-text h1,.section-title,.logo,.skill-card p,.portfolio-card h3,.education-box h3,.about-text h3,.contact-info h3{color:#12355b}
+.hero-text h2{color:#2563eb}
+p,.hero-text p,.about-text p,.contact-info p,.portfolio-card p,.education-box p{color:#4b5563}
+.portfolio-card,.skill-card,.education-box{background:#fff;border:1px solid #e5e7eb;box-shadow:none;transition:none}
+.portfolio-card:hover,.skill-card:hover{transform:none}
+.hero-img img{border-radius:50%;border:4px solid #fff;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.contact-info a{color:#2563eb}
+.linkedin-link{display:inline-flex;align-items:center;gap:10px;margin-top:8px;text-decoration:none}
+.linkedin-link i,.linkedin-link svg{font-size:32px;height:32px}
+.form-status{margin:0;min-height:1.4em}
+.to-top{position:fixed;right:20px;bottom:20px;width:44px;height:44px;border:0;border-radius:10px;background:#12355b;color:#fff;font-size:20px;cursor:pointer;z-index:950;visibility:hidden}
+.to-top.show{visibility:visible}
+</style>
 </head>
 <body>
   <nav class="navbar">
@@ -683,7 +645,7 @@ links.addEventListener("click", () => links.classList.remove("show"));
 
 // Contact form: sends the message to email through Web3Forms
 // web3forms.com se mili Access Key yahan paste karein
-const ACCESS_KEY = "YOUR_ACCESS_KEY_HERE";
+const ACCESS_KEY = "dcce7d8d-225c-4cde-9fef-89e0e2486f86";
 
 const form = document.querySelector(".contact-form");
 form.addEventListener("submit", async (e) => {
@@ -716,80 +678,12 @@ form.addEventListener("submit", async (e) => {
   }
 });
 
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const reduceMotion = still;
-
-
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold: .15});
-document.querySelectorAll(".section-title,.portfolio-card,.skill-card,.education-box,.about-img,.about-text,.contact-info,.contact-form").forEach((el,i) => { el.classList.add("r"); el.style.transitionDelay = (i % 3) * .1 + "s"; io.observe(el); });
-
-const h = document.querySelector(".hero-text h2");
-const words = ["Business Analytics", "Data Visualization", "Power BI Dashboards"];
-if (!still) { let w = 0, n = 0, d = 1;
-  (function type() { n += d; h.textContent = words[w].slice(0, n);
-    let t = d > 0 ? 100 : 45;
-    if (n === words[w].length) { d = -1; t = 1400; } else if (n === 0) { d = 1; w = (w + 1) % words.length; }
-    setTimeout(type, t); })(); }
-const c = document.body.appendChild(document.createElement("canvas")), g = c.getContext("2d");
-let mx = -999, my = -999;
-const size = () => { c.width = innerWidth; c.height = innerHeight; }; size(); addEventListener("resize", size);
-addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; });
-const P = Array.from({length: 70}, () => ({x: Math.random()*innerWidth, y: Math.random()*innerHeight, a: Math.random()-.5, b: Math.random()-.5}));
-// Network animation
-(function draw() {
-  g.clearRect(0, 0, c.width, c.height);
-  g.fillStyle = "#38bdf8";
-  P.forEach((p, i) => {
-    p.x = (p.x + p.a + c.width) % c.width;
-    p.y = (p.y + p.b + c.height) % c.height;
-    g.fillRect(p.x, p.y, 2, 2);
-    P.slice(i + 1).concat({x: mx, y: my}).forEach(q => {
-      const d = Math.hypot(p.x - q.x, p.y - q.y);
-      if (d >= 130) return;
-      g.strokeStyle = `rgba(56,189,248,${1 - d / 130})`;
-      g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(q.x, q.y); g.stroke();
-    });
-  });
-  if (!still) requestAnimationFrame(draw);
-})();
-// Smooth cursor (mouse only)
-if (!reduceMotion && window.matchMedia("(pointer: fine)").matches) {
-  const dot = document.createElement("div");
-  const ring = document.createElement("div");
-  dot.className = "cursor-dot";
-  ring.className = "cursor-ring";
-  document.body.append(dot, ring);
-
-  let x = 0, y = 0, rx = 0, ry = 0;
-  document.addEventListener("mousemove", (e) => {
-    x = e.clientX;
-    y = e.clientY;
-    dot.style.transform = `translate(${x}px, ${y}px)`;
-    dot.style.opacity = ring.style.opacity = 1;
-  });
-  document.documentElement.addEventListener("mouseleave", () => {
-    dot.style.opacity = ring.style.opacity = 0;
-  });
-
-  (function follow() {
-    rx += (x - rx) * 0.15;
-    ry += (y - ry) * 0.15;
-    ring.style.transform = `translate(${rx}px, ${ry}px)`;
-    requestAnimationFrame(follow);
-  })();
-
-  document.querySelectorAll("a, button, input, textarea, .skill-card, .portfolio-card").forEach((el) => {
-    el.addEventListener("mouseenter", () => ring.classList.add("big"));
-    el.addEventListener("mouseleave", () => ring.classList.remove("big"));
-  });
-}
-
 // Back to top button
 const toTop = document.querySelector(".to-top");
 const showTop = () => toTop.classList.toggle("show", scrollY > 200);
 addEventListener("scroll", showTop, { passive: true });
 showTop();
-toTop.addEventListener("click", () => scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
+toTop.addEventListener("click", () => scrollTo({ top: 0, behavior: "auto" }));
 </script>
 </body>
 </html>
